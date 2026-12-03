@@ -25,7 +25,7 @@ const slideTitle = computed(() => {
     class="absolute inset-x-0 bottom-0 z-20 pointer-events-none"
   >
     <div
-      class="absolute right-8 bottom-6 text-slide-text text-[0.75rem] leading-none tracking-normal"
+      class="absolute right-8 bottom-6 text-[var(--ikura-slide-muted)] text-[0.75rem] leading-none tracking-normal"
     >
       {{ $page }} / {{ total }}
     </div>

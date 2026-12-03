@@ -75,6 +75,22 @@ layout: fact
 
 ---
 
+# Components
+
+## `<OverlayBox />`
+
+クリックすると補足が表示されます。
+
+<OverlayBox :x="56" :y="200" :width="430" v-click>
+
+**補足**
+
+座標と幅はスライド上のピクセルで指定します。
+
+</OverlayBox>
+
+---
+
 # Code
 
 Use code snippets and get the highlighting directly!

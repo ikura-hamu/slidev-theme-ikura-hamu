@@ -1,0 +1,319 @@
+/* 本文の背景と組版 */
+
+.slidev-layout:where(
+  :not(.cover, .section, .intro, .fact, .statement, .end, .none)
+) {
+  /* 単色ベタ塗りだと平坦なので、ごく淡いグラデーションで奥行きを出す */
+  background-image: radial-gradient(
+    120% 90% at 100% 0%,
+    var(--ikura-slide-tint) 0%,
+    transparent 60%
+  );
+}
+
+/* 日本語の約物のアキを詰める。等幅フォントに継承すると桁揃えが崩れるので戻す */
+.slidev-layout {
+  font-feature-settings: "palt" 1;
+}
+
+.slidev-layout :is(pre, code, kbd, samp) {
+  font-feature-settings: normal;
+}
+
+.slidev-layout:where(:not(.cover, .section, .fact, .statement, .end, .none)) p {
+  line-height: 1.6;
+}
+
+/* 見出し直後の段落が詰まりすぎないように */
+.slidev-layout.default h1 + p {
+  margin-top: 0.2em;
+}
+
+/* 本文レイアウトの見出し */
+
+.slidev-layout:is(
+  .default,
+  .two-cols,
+  .two-cols-header,
+  .image-left,
+  .image-right,
+  .iframe-left,
+  .iframe-right
+) {
+  h1 {
+    position: relative;
+    margin-bottom: 0.7rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 2px solid var(--ikura-slide-tint);
+    /* 日本語混じりだとテーマ既定の -0.1rem は詰まりすぎるので緩める */
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  /* 下線の左端だけアクセント色にして、cover / section の意匠と揃える */
+  h1::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 3.5rem;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--ikura-slide-primary);
+  }
+
+  /* 本文中の h2 / h3 は小見出しとして使われる */
+  :is(h2, h3) {
+    display: flex;
+    gap: 0.4em;
+    align-items: center;
+    margin-top: 1.1em;
+    margin-bottom: 0.3em;
+    color: var(--ikura-slide-primary-text);
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.35;
+  }
+
+  :is(h2, h3)::before {
+    content: "";
+    flex: none;
+    width: 5px;
+    height: 1.15em;
+    border-radius: 3px;
+    background: var(--ikura-slide-primary);
+  }
+
+  :is(h2, h3):first-child {
+    margin-top: 0;
+  }
+}
+
+/* 強調 */
+
+.slidev-layout strong {
+  color: var(--ikura-slide-primary-text);
+}
+
+.slidev-layout.cover strong {
+  color: inherit;
+}
+
+/* テーマ既定では strong が primary 一色になり、長い強調が読みにくい。
+   本文色のまま蛍光ペン風のアクセントを敷いて可読性を保つ。 */
+.slidev-layout:where(:not(.cover, .section, .fact, .statement, .end, .none))
+  :is(p, li, td)
+  strong {
+  padding: 0 0.1em;
+  color: inherit;
+  background-image: linear-gradient(
+    transparent 62%,
+    var(--ikura-slide-marker) 62%
+  );
+  font-weight: 700;
+}
+
+/* 一文字だけ強調するような箇所では、蛍光ペンではなく色で見せる */
+.slidev-layout .ikura-strong-color :is(p, li, td) strong {
+  padding: 0;
+  color: var(--ikura-slide-primary-text);
+  background-image: none;
+}
+
+.slidev-layout:where(:not(.cover, .section, .fact, .statement, .end, .none))
+  :is(p, li, td)
+  em {
+  color: var(--ikura-slide-primary-text);
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* リストの余白はクラスのないリストに適用する。
+   v-clicks は li にクラスを付けるため、ul / ol で判定する。 */
+
+.slidev-layout:where(:not(.cover, .section, .fact, .statement, .end, .none)) {
+  ul > li {
+    list-style-type: disc;
+  }
+
+  ul > li > ul > li {
+    list-style-type: circle;
+  }
+
+  :is(ul, ol) > li::marker {
+    color: var(--ikura-slide-primary-text);
+    font-weight: 700;
+  }
+
+  /* 余白系は Markdown 由来のリストにだけ */
+  :is(ul, ol):not([class]) {
+    padding-left: 1.35em;
+  }
+
+  :is(ul, ol):not([class]) > li {
+    margin-block: 0.28em;
+    line-height: 1.6;
+  }
+}
+
+/* コード */
+
+.slidev-layout :is(.slidev-code, .slidev-code-group, .slidev-code-block-title) {
+  --slidev-code-radius: 12px;
+}
+
+.slidev-layout .slidev-code {
+  /* padding / radius は Slidev 側が !important で当てるので変数で指定する */
+  --slidev-code-padding: 0.85em 1.1em;
+
+  overflow: auto;
+  border: 1px solid var(--ikura-slide-tint);
+  box-shadow: var(--ikura-slide-shadow);
+}
+
+html:not(.dark) .shiki {
+  background: var(--shiki-light-bg, var(--slidev-code-background));
+}
+
+html.dark .shiki {
+  background: var(--shiki-dark-bg, var(--slidev-code-background));
+}
+
+/* コードグループはタブと本体が地続きに見えてほしいので、
+   影はグループ全体に付けて、本体の上辺の枠線は落とす */
+.slidev-layout .slidev-code-group {
+  border-radius: var(--slidev-code-radius);
+  box-shadow: var(--ikura-slide-shadow);
+}
+
+.slidev-layout .slidev-code-group .slidev-code {
+  border-top: none;
+  box-shadow: none;
+}
+
+/* インラインコード。
+   背景を敷くとインラインボックスが縦に膨らんで日本語の行が間延びするので、
+   色と字面だけで区別する。 */
+.slidev-layout :not(pre) > code {
+  padding: 0;
+  color: var(--ikura-slide-primary-text);
+  background: none;
+  font-size: 0.88em;
+  font-weight: 600;
+}
+
+/* 見出しの中では見出し色に馴染ませる */
+.slidev-layout :is(h1, h2, h3) code {
+  color: inherit;
+  font-size: 0.82em;
+}
+
+.slidev-layout.cover :not(pre) > code {
+  color: inherit;
+}
+
+/* 縦に長いコードのはみ出し対策。
+   `.ikura-code-scroll` を付け、必要なら `--ikura-code-max` で高さを指定する。
+   既定値はキャンバスサイズに依らないよう em（= コードのフォントサイズ基準）。 */
+.ikura-code-scroll .slidev-code {
+  max-height: var(--ikura-code-max, 12em);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+/* コードを少し小さく詰めたいとき */
+.ikura-code-sm .slidev-code {
+  --slidev-code-font-size: 15px;
+  --slidev-code-line-height: 1.35;
+}
+
+/* 引用・脚注・リンク */
+
+.slidev-layout blockquote {
+  margin-block: 0.6em;
+  padding: 0.7em 1em;
+  border-left: 4px solid var(--ikura-slide-primary);
+  border-radius: 0 10px 10px 0;
+  background: var(--ikura-slide-background);
+  box-shadow: var(--ikura-slide-shadow);
+  font-size: 0.92em;
+}
+
+.slidev-layout blockquote > :first-child {
+  margin-top: 0;
+}
+
+.slidev-layout blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.slidev-layout blockquote .slidev-code {
+  /* 引用の中の長いコードが横に切れないように小さめに */
+  --slidev-code-font-size: 13px;
+  --slidev-code-line-height: 1.4;
+
+  box-shadow: none;
+}
+
+.slidev-layout .footnotes {
+  color: var(--ikura-slide-muted);
+  font-size: 0.72em;
+  line-height: 1.5;
+}
+
+.slidev-layout .footnotes-sep {
+  border-top: 1px solid var(--ikura-slide-tint);
+}
+
+.slidev-layout a {
+  color: var(--ikura-slide-primary-text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--ikura-slide-tint);
+  transition: border-color 0.15s ease;
+}
+
+.slidev-layout a:hover {
+  border-bottom-color: var(--ikura-slide-primary-text);
+}
+
+.slidev-layout.cover a {
+  color: inherit;
+  border-bottom-color: currentColor;
+}
+
+/* 画像やアイコンを囲んだリンクに下線が出ないように */
+.slidev-layout a:has(> :is(img, svg, picture, video)) {
+  border-bottom: none;
+}
+
+/* 動画・図版 */
+
+.slidev-layout :is(.slidev-video, video) {
+  border-radius: 12px;
+  box-shadow: var(--ikura-slide-shadow);
+}
+
+/* 図とキャプション */
+.ikura-figure {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.ikura-figure > :is(figcaption, .ikura-caption) {
+  color: var(--ikura-slide-muted);
+  font-size: 0.75em;
+  text-align: center;
+}
+
+/* カード */
+
+.ikura-card {
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--ikura-slide-tint);
+  border-radius: 14px;
+  background: var(--ikura-slide-background);
+  box-shadow: var(--ikura-slide-shadow);
+}

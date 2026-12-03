@@ -1,24 +1,3 @@
-:root {
-  --slidev-theme-primary: var(--ikura-slide-primary);
-  --ikura-slide-primary: #0f71f2;
-  --ikura-slide-secondary: #a0a8df;
-  --ikura-slide-background: #e6f4f1;
-  --ikura-slide-accent: #eee8a9;
-  --ikura-slide-text: #0d0d0d;
-  --ikura-slide-inverse: #ffffff;
-}
-
-html.dark,
-.dark {
-  --slidev-theme-primary: var(--ikura-slide-primary);
-  --ikura-slide-primary: #0f71f2;
-  --ikura-slide-secondary: #c7d2fe;
-  --ikura-slide-background: #071018;
-  --ikura-slide-accent: #eee8a9;
-  --ikura-slide-text: #f4f7fb;
-  --ikura-slide-inverse: #ffffff;
-}
-
 .slidev-layout.cover,
 .slidev-layout.intro {
   @apply h-full grid;
@@ -57,16 +36,4 @@ html.dark,
 
 .slidev-layout.default {
   padding-top: 24px;
-}
-
-.slidev-layout strong {
-  @apply text-slide-primary;
-}
-
-.slidev-layout a {
-  @apply border-slide-primary;
-}
-
-.slidev-layout .footnotes {
-  font-size: 1rem;
 }

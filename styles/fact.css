@@ -47,10 +47,6 @@
   line-height: 1.35;
 }
 
-.slidev-layout.fact > div > :not(.footnotes, .footnotes-sep) strong {
-  color: var(--ikura-slide-accent);
-}
-
 .slidev-layout.fact > div > p:not(.footnotes, .footnotes-sep) sup {
   font-size: 1.25rem;
 }

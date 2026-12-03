@@ -4,8 +4,8 @@ import { defineShikiSetup } from "@slidev/types";
 export default defineShikiSetup((): ShikiSetupReturn => {
   return {
     themes: {
-      dark: "night-owl",
-      light: "night-owl-light",
+      dark: "night-owl-light",
+      light: "night-owl",
     },
   };
 });

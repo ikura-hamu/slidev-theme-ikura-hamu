@@ -20,7 +20,7 @@
 
 .slidev-layout.section .section-content {
   grid-column: 2;
-  width: min(36rem, 78%);
+  width: min(48rem, 92%);
   margin: 0 auto;
 }
 
@@ -30,9 +30,11 @@
   padding-right: 1rem;
   border-bottom: 0.4rem solid var(--ikura-slide-accent);
   color: var(--ikura-slide-text);
-  font-size: 5rem;
+  font-size: 4rem;
   font-weight: 800;
-  line-height: 1.05;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
   text-align: right;
+  text-wrap: balance;
 }
 </style>

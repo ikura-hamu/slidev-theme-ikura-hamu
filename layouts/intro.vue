@@ -37,7 +37,7 @@ layout: intro
 .intro {
   :deep(h1) {
     font-size: 42px;
-    @apply border-b-slide-accent border-b-4 px-2;
+    @apply border-b-slide-primary border-b-4 px-2;
   }
 }
 </style>

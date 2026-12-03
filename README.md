@@ -62,7 +62,31 @@ This theme provides the following layouts:
 
 This theme provides the following components:
 
-> TODO:
+- `MyIcon` displays the theme avatar.
+- `MyCustomIcon` renders an icon with custom text.
+- `OverlayBox` places slide content at a position in canvas pixels. Set `y` and `width`, and optionally `x`, `height`, and `z`.
+
+```md
+<OverlayBox :x="40" :y="320" :width="400" v-click>
+
+**A note that appears on click**
+
+</OverlayBox>
+```
+
+## Slide colors
+
+Use `text-slide-primary` for headings and links and `bg-slide-accent` for highlights. The theme uses blue for the primary color and pale yellow for the accent. White and dark navy swap roles as the background and text colors in light and dark modes.
+
+The older `slide-secondary` color name resolves to the primary color by default.
+
+## Style helpers
+
+- `ikura-card` adds a bordered, rounded surface around content.
+- `ikura-figure` groups a figure and a caption. Use `figcaption` or `ikura-caption` for the caption.
+- `ikura-code-scroll` caps the height of nested code blocks at `12em` and enables scrolling. Set `--ikura-code-max` on the wrapper to choose another height.
+- `ikura-code-sm` sets nested code blocks to 15px.
+- `ikura-strong-color` uses the primary color for bold text in paragraphs, lists, and table cells.
 
 ## Contributing
 

@@ -1,0 +1,69 @@
+:root {
+  --ikura-slide-primary: #0f71f2;
+  --ikura-slide-accent: #eee8a9;
+  --ikura-slide-inverse: #fff;
+  --ikura-neutral-dark: #071018;
+
+  --ikura-slide-background: var(--ikura-slide-inverse);
+  --ikura-slide-text: var(--ikura-neutral-dark);
+
+  --ikura-shadow-slide: 0 18px 45px
+    color-mix(in srgb, var(--ikura-neutral-dark) 12%, transparent);
+  --ikura-shadow-card: 0 8px 24px
+    color-mix(in srgb, var(--ikura-neutral-dark) 8%, transparent);
+  --ikura-slide-shadow: 0 10px 30px -12px
+    color-mix(in srgb, var(--ikura-neutral-dark) 35%, transparent);
+}
+
+html.dark,
+.dark {
+  --ikura-slide-background: var(--ikura-neutral-dark);
+  --ikura-slide-text: var(--ikura-slide-inverse);
+}
+
+:root,
+.dark,
+:where(.slidev-layout) {
+  --ikura-slide-tint: color-mix(
+    in srgb,
+    var(--ikura-slide-primary) 15%,
+    transparent
+  );
+  --ikura-slide-muted: color-mix(
+    in srgb,
+    var(--ikura-slide-text) 65%,
+    var(--ikura-slide-background)
+  );
+}
+
+:root,
+:where(.slidev-layout) {
+  --ikura-slide-primary-text: var(--ikura-slide-primary);
+  --ikura-slide-marker: color-mix(
+    in srgb,
+    var(--ikura-slide-accent) 75%,
+    transparent
+  );
+}
+
+.dark,
+:where(.dark .slidev-layout) {
+  --ikura-slide-primary-text: color-mix(
+    in srgb,
+    var(--ikura-slide-primary) 85%,
+    var(--ikura-slide-text)
+  );
+  --ikura-slide-marker: color-mix(
+    in srgb,
+    var(--ikura-slide-accent) 35%,
+    transparent
+  );
+}
+
+:root,
+.dark {
+  --slidev-theme-primary: var(--ikura-slide-primary);
+
+  /* Alias for existing slides. */
+  --ikura-slide-secondary: var(--ikura-slide-primary);
+}
