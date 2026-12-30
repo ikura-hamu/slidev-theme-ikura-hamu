@@ -1,11 +1,12 @@
-:root {
-  --ikura-slide-primary: #0f71f2;
-  --ikura-slide-accent: #eee8a9;
-  --ikura-slide-inverse: #fff;
-  --ikura-neutral-dark: #071018;
+@import "@ikura-hamu/colors/colors.css";
 
-  --ikura-slide-background: var(--ikura-slide-inverse);
-  --ikura-slide-text: var(--ikura-neutral-dark);
+:root {
+  --ikura-slide-primary: var(--ikura-hamu-primary);
+  --ikura-slide-accent: var(--ikura-hamu-accent);
+  --ikura-neutral-dark: var(--ikura-hamu-ink);
+
+  --ikura-slide-background: var(--ikura-hamu-background);
+  --ikura-slide-text: var(--ikura-hamu-foreground);
 
   --ikura-shadow-slide: 0 18px 45px
     color-mix(in srgb, var(--ikura-neutral-dark) 12%, transparent);
@@ -13,12 +14,6 @@
     color-mix(in srgb, var(--ikura-neutral-dark) 8%, transparent);
   --ikura-slide-shadow: 0 10px 30px -12px
     color-mix(in srgb, var(--ikura-neutral-dark) 35%, transparent);
-}
-
-html.dark,
-.dark {
-  --ikura-slide-background: var(--ikura-neutral-dark);
-  --ikura-slide-text: var(--ikura-slide-inverse);
 }
 
 :root,

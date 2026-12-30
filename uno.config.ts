@@ -1,6 +1,21 @@
+import { dark } from "@ikura-hamu/colors";
 import { defineConfig } from "unocss";
 
 export default defineConfig({
+  // Slidev toggles .dark, while the package CSS expects data-theme="dark".
+  preflights: [
+    {
+      getCSS: () => `
+        :root {
+          --ikura-slide-inverse: ${dark.foreground};
+        }
+        html.dark, .dark {
+          --ikura-slide-background: ${dark.background};
+          --ikura-slide-text: var(--ikura-slide-inverse);
+        }
+      `,
+    },
+  ],
   theme: {
     colors: {
       primary: {
