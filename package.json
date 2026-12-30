@@ -22,6 +22,7 @@
     "test:creator": "pnpm --filter @ikura-hamu/create-slidev-theme-ikura-hamu test"
   },
   "dependencies": {
+    "@ikura-hamu/colors": "^0.1.0",
     "@ikura-hamu/icon-generator": "^0.2.0",
     "@slidev/types": "^52.15.2"
   },
